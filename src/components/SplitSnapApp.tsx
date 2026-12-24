@@ -38,7 +38,7 @@ import { TripSettleView } from "./TripSettleView";
 const THEME_KEY = "splitsnap:theme";
 
 export function SplitSnapApp() {
-  const [state, setState] = useState<SplitSnapState>(CANTEEN_SAMPLE);
+  const [state, setState] = useState<SplitSnapState>(EMPTY_BILL_STATE);
   const [hydrated, setHydrated] = useState(false);
   const [dark, setDark] = useState(true);
   const [newPersonName, setNewPersonName] = useState("");
@@ -138,7 +138,6 @@ export function SplitSnapApp() {
   };
 
   const handleRemovePerson = (personId: string) => {
-    if (state.people.length <= 1) return;
     setState((prev) => ({
       ...prev,
       people: prev.people.filter((p) => p.id !== personId),
@@ -350,16 +349,14 @@ export function SplitSnapApp() {
                 style={{ backgroundColor: person.color }}
               >
                 {person.name}
-                {state.people.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => handleRemovePerson(person.id)}
-                    className="rounded-full p-0.5 transition hover:bg-black/25"
-                    aria-label={`Remove ${person.name}`}
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => handleRemovePerson(person.id)}
+                  className="rounded-full p-0.5 transition hover:bg-black/25"
+                  aria-label={`Remove ${person.name}`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
               </span>
             ))}
 

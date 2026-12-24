@@ -5,7 +5,7 @@ import {
 import type { SplitSnapState } from "./types";
 
 const HASH_PREFIX = "#s=";
-export const STORAGE_KEY = "splitsnap:state:v1";
+export const STORAGE_KEY = "splitsnap:state:v2";
 
 export function encodeStateToHash(state: SplitSnapState): string {
   const json = JSON.stringify(state);

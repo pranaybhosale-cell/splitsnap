@@ -53,8 +53,8 @@ export function RickshawSplitView({
   onChangeRides,
   onSendRideToTrip,
 }: RickshawSplitViewProps) {
-  const [route, setRoute] = useState("Station ↔ College");
-  const [fareInput, setFareInput] = useState("80");
+  const [route, setRoute] = useState("");
+  const [fareInput, setFareInput] = useState("");
   const [paidBy, setPaidBy] = useState(people[0]?.id ?? "");
   const [splitStyle, setSplitStyle] = useState<"equal" | "dropoff">("equal");
   const [riderWeights, setRiderWeights] = useState<Record<string, number>>(() =>
@@ -245,6 +245,7 @@ export function RickshawSplitView({
                   type="number"
                   min={0}
                   step="1"
+                  placeholder="0"
                   value={fareInput}
                   onChange={(e) => setFareInput(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 px-3 py-2.5 text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 focus:outline-none"

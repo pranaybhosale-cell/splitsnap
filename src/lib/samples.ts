@@ -117,14 +117,11 @@ export const AUTO_SAMPLE: SplitSnapState = {
 export const EMPTY_BILL_STATE: SplitSnapState = {
   version: 1,
   mode: "receipt",
-  title: "New Bill",
+  title: "",
   currency: "INR",
   upiId: "",
   payeeName: "",
-  people: [
-    { id: "p1", name: "You", color: PERSON_COLORS[0] },
-    { id: "p2", name: "Friend", color: PERSON_COLORS[1] },
-  ],
+  people: [],
   items: [],
   extras: {
     taxPercent: 0,
